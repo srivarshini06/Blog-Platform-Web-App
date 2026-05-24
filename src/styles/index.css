@@ -14,15 +14,59 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #f8fafc;
+  background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.14), transparent 28rem),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
 }
 
 .dark body {
-  background: #020617;
+  background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.12), transparent 30rem),
+    linear-gradient(180deg, #020617 0%, #0f172a 100%);
 }
 
 button,
 a,
-input {
+input,
+textarea {
   -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.skeleton-shimmer {
+  animation: soft-pulse 1.5s ease-in-out infinite;
 }

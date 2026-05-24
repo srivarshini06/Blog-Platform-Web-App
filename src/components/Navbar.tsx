@@ -32,10 +32,10 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+    <header className="sticky top-0 z-40 border-b border-white/60 bg-white/75 shadow-sm shadow-slate-200/50 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/70 dark:shadow-black/20">
       <nav className="mx-auto flex min-h-16 w-full max-w-6xl items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-2 text-slate-950 dark:text-white">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-500 text-white shadow-sm">
+        <Link to="/" className="group flex items-center gap-2 text-slate-950 dark:text-white">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-emerald-500 text-white shadow-sm shadow-emerald-500/20 transition group-hover:scale-105">
             <PenLine size={18} aria-hidden="true" />
           </span>
           <span className="text-base font-bold">BlogSpace</span>
@@ -46,9 +46,14 @@ export default function Navbar() {
             Home
           </NavLink>
           {user && (
-            <NavLink to="/dashboard" className={navLinkClass}>
-              Dashboard
-            </NavLink>
+            <>
+              <NavLink to="/create-post" className={navLinkClass}>
+                Create Post
+              </NavLink>
+              <NavLink to="/dashboard" className={navLinkClass}>
+                Dashboard
+              </NavLink>
+            </>
           )}
         </div>
 
@@ -56,7 +61,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleDarkMode}
-            className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-emerald-300 hover:text-emerald-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white/80 text-slate-600 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
             aria-label="Toggle dark mode"
           >
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
@@ -68,17 +73,17 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+                className="rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
               >
                 Logout
               </button>
             </>
           ) : (
             <>
-              <Link className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800" to="/login">
+              <Link className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800" to="/login">
                 Login
               </Link>
-              <Link className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-600" to="/signup">
+              <Link className="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:bg-emerald-600" to="/signup">
                 Signup
               </Link>
             </>
@@ -102,9 +107,14 @@ export default function Navbar() {
               Home
             </NavLink>
             {user && (
-              <NavLink to="/dashboard" onClick={() => setIsOpen(false)} className={navLinkClass}>
-                Dashboard
-              </NavLink>
+              <>
+                <NavLink to="/create-post" onClick={() => setIsOpen(false)} className={navLinkClass}>
+                  Create Post
+                </NavLink>
+                <NavLink to="/dashboard" onClick={() => setIsOpen(false)} className={navLinkClass}>
+                  Dashboard
+                </NavLink>
+              </>
             )}
             <button
               type="button"
